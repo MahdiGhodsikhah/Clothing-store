@@ -1,0 +1,89 @@
+@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css");
+
+/* some basic setup before starting the stylings  */
+:root {
+  --primary: #49d1d1;
+  --secondry: #2d3239;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Vazirmatn, sans-serif;
+}
+
+/* lets style some basic css  */
+
+li {
+  list-style: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+p,
+li,
+a {
+  font-size: 17px;
+  color: #2d3239;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #000;
+  line-height: 1.3;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+img {
+  max-width: 100%;
+  width: 100%;
+  transition: 0.4s ease;
+}
+
+/*=============== FOOTER ===============*/
+
+/* === footer === */
+
+/* === footer a, footer p === */
+
+/* === .f-links li === */
+
+/* === .f-links li a i === */
+
+/* === footer h3 === */
+
+/* === .f-list li === */
+
+/* === .f-list li i === */
+
+/* === .copyright === */
+
+/* === .copyright a === */
+
+
+/*=============== BREAKPOINTS ===============*/
+/* For small devices */
+
+/* === @media (max-width: 577px) === */
+
+/* === footer === */
+
+/* === .f-links li, .f-list li === */

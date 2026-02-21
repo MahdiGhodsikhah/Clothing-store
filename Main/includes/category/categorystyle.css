@@ -1,0 +1,234 @@
+/* ==============================================
+   CATEGORY CARDS - نسخه شیک، مدرن و انیمیشنی
+   ============================================== */
+
+:root {
+    --primary: #e91e63;
+    /* رنگ اصلی - می‌تونی عوض کنی */
+    --primary-dark: #c2185b;
+    --text-light: #ffffff;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 28px 60px rgba(0, 0, 0, 0.16);
+    --transition-cubic: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.category-showcase {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.category-card {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    perspective: 1000px;
+}
+
+.card-inner {
+    position: relative;
+    height: 420px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.55s var(--transition-cubic);
+    transform-style: preserve-3d;
+    background: #000;
+    /* جلوگیری از پرش رنگ موقع لود */
+}
+
+.card-inner:hover {
+    transform: translateY(-14px) scale(1.035);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.7s ease;
+    transform: scale(1.04);
+}
+
+.card-inner:hover .card-img {
+    transform: scale(1.14) rotate(1.8deg);
+    filter: brightness(0.85) contrast(1.08);
+}
+
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            transparent 30%,
+            /* از بالا شفاف‌تر شروع می‌شه */
+            rgba(0, 0, 0, 0.45) 70%
+            /* شدت سایه کمتر */
+        );
+    opacity: 0.65;
+    /* قبلاً 0.8 بود → حالا کمتر */
+    transition: all 0.6s ease;
+}
+
+.card-inner:hover .card-overlay {
+    opacity: 0.4;
+    background: linear-gradient(to bottom,
+            transparent 18%,
+            rgba(20, 20, 40, 0.55) 100%);
+}
+
+.card-content {
+    position: absolute;
+    inset: 0;
+    padding: 2.8rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: flex-end;
+    color: var(--text-light);
+    z-index: 2;
+}
+
+.card-title {
+    font-size: 2.15rem;
+    font-weight: 700;
+    margin-bottom: 1.3rem;
+    line-height: 1.12;
+    transform: translateY(35px);
+    opacity: 0;
+    transition: all 0.65s ease;
+    transition-delay: 0.12s;
+}
+
+.card-inner:hover .card-title {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.shop-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--primary);
+    color: white;
+    padding: 0.75rem 1.5rem;           /* اندازه مناسب و متعادل */
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.22);
+    transform: translateY(35px);
+    opacity: 0;
+    transition: all 0.5s ease;
+    transition-delay: 0.25s;
+    text-decoration: none;
+}
+
+.card-inner:hover .shop-btn {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.shop-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.shop-btn i {
+    font-size: 1.2rem;
+    transition: transform 0.4s ease;
+}
+
+.shop-btn:hover i {
+    transform: translateX(-5px);
+}
+
+/* ─────────────── انیمیشن ورود کارت‌ها ─────────────── */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.row.g-4>div {
+    opacity: 0;
+    animation: fadeUp 1s forwards var(--transition-cubic);
+}
+
+/* تاخیر برای هر کارت (stagger effect) */
+.row.g-4>div:nth-child(1) {
+    animation-delay: 0.15s;
+}
+
+.row.g-4>div:nth-child(2) {
+    animation-delay: 0.30s;
+}
+
+.row.g-4>div:nth-child(3) {
+    animation-delay: 0.45s;
+}
+
+.row.g-4>div:nth-child(4) {
+    animation-delay: 0.60s;
+}
+
+.row.g-4>div:nth-child(5) {
+    animation-delay: 0.75s;
+}
+
+.row.g-4>div:nth-child(6) {
+    animation-delay: 0.90s;
+}
+
+/* ─────────────── ریسپانسیو ─────────────── */
+
+@media (max-width: 992px) {
+    .card-inner {
+        height: 380px;
+    }
+
+    .card-title {
+        font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .category-showcase {
+        padding: 3rem 0;
+    }
+
+    .card-inner {
+        height: 340px;
+    }
+
+    .card-title {
+        font-size: 1.65rem;
+    }
+
+    .shop-btn {
+        padding: 0.8rem 1.4rem;
+        font-size: 0.98rem;
+    }
+}
+
+/* اختیاری: غیرفعال کردن انیمیشن برای کاربرانی که motion را کم می‌کنند */
+@media (prefers-reduced-motion: reduce) {
+
+    .card-inner,
+    .card-img,
+    .card-title,
+    .shop-btn,
+    .row.g-4>div {
+        transition: none !important;
+        transform: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+    }
+}

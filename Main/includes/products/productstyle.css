@@ -1,0 +1,200 @@
+@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css");
+
+/* some basic setup before starting the stylings  */
+:root {
+    --primary: #49d1d1;
+    --primaryt: #09e9cb;
+    --secondry: #2d3239;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Vazirmatn, sans-serif;
+}
+
+/* lets style some basic css  */
+
+li {
+    list-style: none;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+}
+
+p,
+li,
+a {
+    font-size: 17px;
+    color: #2d3239;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #000;
+    line-height: 1.3;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+img {
+    max-width: 100%;
+    width: 100%;
+    transition: 0.4s ease;
+}
+
+/*=============== PRODUCT SECTION ===============*/
+/* === .product-sec === */
+.product-sec {
+    background-color: #fff;
+}
+
+.product-sec .row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.product-sec .row>[class*='col-'] {
+    display: flex;
+    flex-direction: column;
+}
+
+/* === .title h6 === */
+.title h6 {
+    color: var(--primaryt);
+}
+
+/* === .title h2 === */
+.title h2 {
+    font-size: 42px;
+}
+
+/* === .product-box === */
+.product-box {
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s;
+    margin-bottom: 45px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+    border: 1px solid #fff;
+    height: 100%;
+    /* اجبار باکس به پر کردن کل ارتفاع ستون */
+    display: flex;
+    flex-direction: column;
+}
+
+/* === .pr-icon ul li a === */
+.pr-icon ul li a {
+    width: 50px;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primaryt);
+    color: #fff;
+    margin-top: 8px;
+    border-radius: 40%;
+    font-size: 1.4rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+/* === .pr-icon ul === */
+.pr-icon ul {
+    position: absolute;
+    top: 10px;
+    /* فاصله از بالا - می‌تونی تنظیم کنی */
+    right: 15px;
+    /* فاصله از راست - قبلاً -40px بود */
+    transform: translateX(0);
+    /* دیگه نیاز به translateX(40px) نیست */
+    transition: 0.4s ease;
+    /* اگر می‌خوای هنوز انیمیشن داشته باشه نگه دار */
+    opacity: 1;
+    /* همیشه کاملاً قابل دیدن */
+    z-index: 10;
+}
+
+/* === .pr-icon ul li a:hover === */
+.pr-icon ul li a:hover {
+    background-color: var(--secondry);
+    transform: scale(1.12);
+}
+
+/* === .pr-img === */
+.pr-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    /* استاندارد تصاویر پوشاک */
+    overflow: hidden;
+    position: relative;
+    background-color: #f0f0f0;
+}
+
+/* === .pr-img img === */
+.pr-img img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: 0.5s ease;
+}
+
+/* === .pr-txt === */
+.pr-txt {
+    text-align: center;
+    padding: 15px 10px;
+    background-color: #f8f9fa;
+    /* تغییر جزئی رنگ پس‌زمینه برای تفکیک بهتر */
+    flex-grow: 1;
+    /* پر کردن فضای باقی‌مانده باکس */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-top: 1px solid #eee;
+}
+
+/* === .product-box h5 === */
+.product-box h5 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* === .pr-txt span === */
+.pr-txt span {
+    font-weight: 600;
+    color: #333;
+}
+
+/* === .product-box:hover .pr-icon ul === */
+/* .product-box:hover .pr-icon ul {
+    right: 20px;
+    transform: inherit;
+
+} */
+/* === .product-box:hover img === */
+.product-box:hover img {
+    transform: scale(1.1);
+}
